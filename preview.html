@@ -1,0 +1,278 @@
+
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102d27">
+<title>24 Dias, 24 Surpresas 🎄</title>
+<style>
+:root{--bg:#0d211d;--panel:#173a32;--gold:#f3c96b;--cream:#fff5df;--muted:#c5d5c8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:system-ui,sans-serif;background:radial-gradient(circle at 15% 5%,#285545,transparent 34%),radial-gradient(circle at 90% 20%,#482b2c,transparent 30%),var(--bg)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:35px 35px}
+header{max-width:1000px;margin:auto;padding:44px 20px 20px;text-align:center;position:relative}
+.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:var(--gold);font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(2.5rem,8vw,5rem);line-height:.98;margin:12px 0;text-shadow:0 5px 25px #0006}
+.subtitle{color:var(--muted);max-width:620px;margin:14px auto 0;line-height:1.55}
+.pill{display:inline-block;border:1px solid #ffffff30;border-radius:999px;padding:7px 13px;color:var(--gold);font-size:.82rem;margin-top:18px}
+main{max-width:1000px;margin:auto;padding:15px 20px 60px;position:relative}
+.progress-wrap{background:#ffffff14;border-radius:999px;height:9px;overflow:hidden;margin:12px auto 25px;max-width:560px}
+#progress{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#f6e2a8);transition:width .3s}
+.progress-label{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.door{min-height:142px;border:1px solid #ffffff22;border-radius:17px;background:linear-gradient(145deg,#245143,#15372f);color:var(--cream);padding:15px 10px;cursor:pointer;box-shadow:0 8px 18px #0002;transition:.18s}
+.door:hover:not(:disabled){transform:translateY(-4px);border-color:var(--gold)}
+.door:disabled{cursor:not-allowed;opacity:.72}
+.door .num{display:block;color:var(--gold);font-weight:900;font-size:.78rem;letter-spacing:.1em}
+.door .emoji{display:block;font-size:2rem;margin:9px 0 6px}
+.door .label{font-weight:750;font-size:.9rem;line-height:1.2}
+.door.locked{background:linear-gradient(145deg,#263d37,#1a2e29)}
+.door.opened{border-color:#e5c16c;background:linear-gradient(145deg,#315b45,#1b4438)}
+.note{text-align:center;color:var(--muted);font-size:.85rem;margin:22px auto 0;line-height:1.5}
+footer{text-align:center;padding:0 20px 35px;color:#a8beb0;font-size:.8rem}
+.modal{display:none;position:fixed;inset:0;background:#06130fdf;z-index:5;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.dialog{width:min(590px,100%);max-height:88vh;overflow:auto;background:linear-gradient(160deg,#214b3e,#112b25);border:1px solid #e8c66c88;border-radius:22px;padding:25px;box-shadow:0 20px 80px #0009;position:relative}
+.close{position:absolute;right:14px;top:12px;border:0;background:#ffffff18;color:white;border-radius:50%;width:36px;height:36px;font-size:1.25rem;cursor:pointer}
+.daytag{color:var(--gold);font-weight:850;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase}
+.dialog h2{font-family:Georgia,serif;font-size:2rem;margin:8px 40px 12px 0}
+.dialog p{line-height:1.6;color:#e8eee6}
+.task{background:#ffffff12;border-left:3px solid var(--gold);padding:13px 15px;border-radius:8px;margin:15px 0;line-height:1.55}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+button.action{border:0;border-radius:999px;background:var(--gold);color:#26352a;padding:11px 16px;font-weight:800;cursor:pointer}
+button.secondary{background:#ffffff18;color:var(--cream);border:1px solid #ffffff35}
+.answer{display:block;width:100%;text-align:left;background:#ffffff12;border:1px solid #ffffff2c;color:var(--cream);padding:11px 13px;border-radius:11px;margin:8px 0;cursor:pointer}
+.answer:hover{border-color:var(--gold)}
+.feedback{min-height:24px;color:var(--gold);font-weight:700;margin-top:10px}
+.snow{position:fixed;top:-10px;color:#fff;opacity:.5;pointer-events:none;animation:fall linear infinite;z-index:0}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(max-width:620px){.grid{grid-template-columns:repeat(3,1fr);gap:9px}.door{min-height:125px;padding:12px 6px}.door .emoji{font-size:1.7rem}.door .label{font-size:.8rem}}
+@media(max-width:390px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="kicker">Edição especial de Natal · 2026</div>
+<h1>24 Dias,<br>24 Surpresas</h1>
+<p class="subtitle">Um dezembro inteiro de pequenas surpresas, desafios e espírito natalício. Abre uma porta por dia, mas sem batota, que o Pai Natal está atento. 🎄</p>
+<div class="pill">🎅 Se recebeste este link, és especial para mim</div>
+</header>
+
+<main>
+<div class="progress-label" id="progressLabel">0 de 24 surpresas descobertas</div>
+<div class="progress-wrap"><div id="progress"></div></div>
+<section class="grid" id="doors" aria-label="Calendário do Advento"></section>
+<p class="note">Volta amanhã para abrir a próxima surpresa. ✨</p>
+</main>
+
+<footer>Feito com espírito natalício, açúcar e decisões questionáveis. ✨</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="dialog">
+<button class="close" id="close" aria-label="Fechar">×</button>
+<div class="daytag" id="dayTag"></div>
+<h2 id="modalTitle"></h2>
+<div id="modalContent"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="actions">
+<button class="action" id="doneBtn">Marcar como descoberto ✓</button>
+<button class="action secondary" id="closeBtn">Fechar</button>
+</div>
+</div>
+</div>
+
+<script>
+// Para testar hoje: true
+// Para colocar em funcionamento real: false
+const preview = false;
+
+const days = [
+["Olá, dezembro!","🎄","Está oficialmente aberta a época das luzes, dos doces e das pequenas alegrias. Que bom ter-te por aqui!","Hoje a missão é simples: escolhe uma coisa boa que gostarias de viver este mês e guarda-a como intenção para dezembro."],
+
+["Uma piada muito seca","😂","Como se chama um boneco de neve velho? Uma poça.","Encontra uma piada ainda pior."],
+
+["A tua banda sonora","🎶","Se dezembro tivesse uma banda sonora, qual seria a música que tocava quando entrasses numa sala?","Escolhe uma música que combine com o teu estado de espírito e ouve-a hoje. Se te apetecer, envia-me."],
+
+["Mini-quiz natalício","🧠","Em que país nasceu a tradição moderna da árvore de Natal decorada?","Responde e descobre se tens espírito natalício e conhecimentos de história.",["Alemanha","Austrália","Brasil"],0,"A tradição popularizou-se nos territórios de língua alemã. Boa! 🎄"],
+
+["Um gesto inesperado","💌","Às vezes, uma pequena mensagem chega mesmo na altura certa.","Envia a alguém uma mensagem simpática e específica. Pode ser um elogio, um agradecimento ou simplesmente um «lembrei-me de ti»."],
+
+["Meme do dia","📸","Há dias em que só um meme consegue explicar o nosso estado de espírito.","Encontra ou cria um meme que resuma o teu mês de dezembro. Partilha-o comigo."],
+
+["Cinema em emojis","🎬","Que filme é este? 🧒🏠🎄","Adivinha o filme.",["Sozinho em Casa","Elf","O Grinch"],0,"Sozinho em Casa! Kevin, a casa e uma quantidade preocupante de armadilhas."],
+
+["Escolha impossível","🤔","Tinhas de escolher uma destas opções para o resto da vida. Qual seria?","Escolhe a tua opção e explica-me porque é que essa seria, sem dúvida, a melhor decisão.",["Comer só sonhos de Natal","Ouvir músicas natalícias em agosto","Usar camisola com renas todos os dias"],-1,"Não há resposta certa. Há apenas consequências. 😄"],
+
+["Enigma de dezembro","🔍","Tenho folhas, mas não sou árvore. Tenho capa, mas não sou super-herói. O que sou?","Resolve o enigma.",["Um livro","Uma couve","Um calendário"],0,"Um livro! As couves continuam inocentes."],
+
+["A tua personagem natalícia","🧝","Toda a gente tem uma personagem natalícia interior. Qual será a tua?","Escolhe a que mais combina contigo: Pai Natal (organizado só na teoria), Grinch (franqueza brutal), rena (energia imparável), duende (mil tarefas ao mesmo tempo) ou boneco de neve (derrete sob pressão)."],
+
+["Karaoke sem vergonha","🎤","A vergonha é temporária. A diversão fica na memória.","Canta o refrão de uma música de Natal. Podes fazê-lo só para ti ou envia-me um áudio de 10 segundos. Coreografia é bónus."],
+
+["Palavra escondida","🔤","Que palavra aparece ao reorganizar as letras de «L A T N A»?","Resolve o pequeno desafio.",["Natal","Lata","Nata"],0,"NATAL! As letras estavam praticamente a pedir."],
+
+["Um prémio para ti","🏆","Chegou a hora de atribuíres um prémio.","Inventa um prémio absurdo para ti próprio: «Maior especialista em adiar o despertador», «CEO dos lanches» ou «Pessoa que encontra sempre uma desculpa para mais cinco minutos»."],
+
+["Natal pelo mundo","🌍","Na Islândia, a tradição fala de 13 personagens natalícias chamadas Yule Lads, que visitam as crianças nos 13 dias antes do Natal.","Descobre uma tradição de Natal curiosa de outro país. A missão é encontrar uma que te surpreenda e conta-me."],
+
+["Um bocadinho de carinho","💌","Às vezes, são os pequenos gestos que tornam os nossos dias mais bonitos. ❤️","Hoje, lembra-te que és especial. Gosto de ti!"],
+
+["A vida são dois dias…","🤣","E um deles é passado a tentar perceber onde pusemos o telemóvel enquanto estamos a falar ao telemóvel!","Que nunca te faltem motivos para rir, mesmo que seja das tuas próprias figuras. Afinal, ser adulto já é suficientemente difícil… e ninguém nos deu o manual de instruções! 😂🎄"],
+
+["Previsões para 2027","🔮","A bola de cristal está ligada à corrente e aparentemente tem pouca bateria.","Faz uma previsão específica para 2027. Guarda-a para o próximo ano."],
+
+["Verdadeiro ou falso","❄️","Verdadeiro ou falso: as renas fêmeas também podem ter hastes no inverno.","Responde e fica a saber mais uma curiosidade natalícia.",["Verdadeiro","Falso"],0,"Verdadeiro! Muitas fêmeas mantêm as hastes durante o inverno."],
+
+["Desafio relâmpago","⚡","O tempo é curto. A criatividade não tem desculpa.","Em 60 segundos, encontra três objetos vermelhos em casa. Fotografa-os juntos ou tenta simplesmente encontrá-los antes de o tempo acabar."],
+
+["Uma coisa boa","❤️","Hoje a surpresa é um pequeno convite para abrandar e reparar no que importa.","Pensa numa coisa boa que alguém tenha feito por ti este ano."],
+
+["Adivinha a música","🎵","Completa o título: «Jingle…»","Escolhe uma música que aches que toda a gente devia conhecer e partilha-a comigo, acompanhada de uma boa razão para a ouvir.",["Bells","Cats","Pizza"],0,"Jingle Bells! A opção Pizza teria potencial, mas não é um clássico."],
+
+["O teu top 3","📊","Hoje é dia de fazer uma lista completamente não científica.","Faz um top 3 de qualquer categoria: melhores sobremesas, destinos de sonho, filmes para rever ou pequenas coisas que melhoram um dia. Se quiseres, partilha comigo"],
+
+["Um plano simpático","🧩","Estamos quase no Natal. Ainda há tempo para criar uma boa memória.","Quando combinamos um café?"],
+
+["Grande final","🎅","Chegámos ao dia 24! Espero que estas pequenas surpresas tenham tornado o teu dezembro um bocadinho mais especial.","Feliz Natal! Que não te faltem saúde, tranquilidade, gargalhadas, bons momentos e pessoas que te fazem bem. Aproveita o dia, desfruta de cada detalhe e guarda espaço para a sobremesa. ❤️"]
+];
+
+const today = new Date();
+
+function unlocked(n) {
+  return preview || today.getFullYear() > 2026 ||
+    (today.getFullYear() === 2026 && today.getMonth() === 11 && today.getDate() >= n);
+}
+
+const storageKey = "advent2026done";
+let done = [];
+
+try {
+  done = JSON.parse(localStorage.getItem(storageKey) || "[]");
+  if (!Array.isArray(done)) done = [];
+} catch(e) {
+  done = [];
+}
+
+const grid = document.getElementById("doors");
+const modal = document.getElementById("modal");
+let active = 0;
+
+function render() {
+  grid.innerHTML = "";
+
+  days.forEach((d,i) => {
+    const n = i + 1;
+    const open = unlocked(n);
+    const b = document.createElement("button");
+
+    b.className = "door " + (open ? "" : "locked") +
+      (done.includes(n) ? " opened" : "");
+
+    b.disabled = !open;
+
+    b.innerHTML = `
+      <span class="num">DIA ${String(n).padStart(2,"0")}</span>
+      <span class="emoji">${open ? d[1] : "🔒"}</span>
+      <span class="label">${open ? d[0] : "Surpresa à espera…"}</span>`;
+
+    b.onclick = () => show(n);
+    grid.appendChild(b);
+  });
+
+  document.getElementById("progress").style.width =
+    (done.length / 24 * 100) + "%";
+
+  document.getElementById("progressLabel").textContent =
+    `${done.length} de 24 surpresas descobertas`;
+}
+
+function show(n) {
+  active = n;
+  const d = days[n-1];
+
+  document.getElementById("dayTag").textContent =
+    `Dia ${n} · 24 Dias, 24 Surpresas`;
+
+  document.getElementById("modalTitle").textContent = d[0];
+
+  let content = `
+    <p>${d[2]}</p>
+    <div class="task">🎯 <strong>Pequena missão:</strong> ${d[3]}</div>`;
+
+  if(d[4]) {
+    content += `
+      <div class="task">
+        <strong>Escolhe a tua resposta:</strong>
+        ${d[4].map((x,i) =>
+          `<button class="answer" data-a="${i}">${x}</button>`
+        ).join("")}
+      </div>`;
+  }
+
+  document.getElementById("modalContent").innerHTML = content;
+
+  document.getElementById("feedback").textContent =
+    done.includes(n)
+      ? "Já descobriste esta surpresa."
+      : "";
+
+  document.querySelectorAll("[data-a]").forEach(b => {
+    b.onclick = () => {
+      const answer = Number(b.dataset.a);
+      const feedback = document.getElementById("feedback");
+
+      if(d[5] < 0 || answer === d[5]) {
+        feedback.textContent = d[6];
+      } else {
+        feedback.textContent =
+          "Não é essa! Tenta outra vez — ainda tens espírito natalício para gastar. 🎄";
+      }
+    };
+  });
+
+  modal.classList.add("show");
+}
+
+function close() {
+  modal.classList.remove("show");
+}
+
+document.getElementById("close").onclick = close;
+document.getElementById("closeBtn").onclick = close;
+
+modal.onclick = e => {
+  if(e.target === modal) close();
+};
+
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape") close();
+});
+
+document.getElementById("doneBtn").onclick = () => {
+  if(!done.includes(active)) {
+    done.push(active);
+    localStorage.setItem(storageKey,JSON.stringify(done));
+    render();
+  }
+
+  document.getElementById("feedback").textContent =
+    "Surpresa marcada como descoberta! ✨";
+};
+
+for(let i=0;i<18;i++) {
+  const s = document.createElement("span");
+  s.className = "snow";
+  s.textContent = "❄";
+  s.style.left = Math.random()*100+"vw";
+  s.style.animationDuration = (9+Math.random()*12)+"s";
+  s.style.animationDelay = (-Math.random()*20)+"s";
+  s.style.fontSize = (10+Math.random()*12)+"px";
+  document.body.appendChild(s);
+}
+
+render();
+</script>
+</body>
+</html>
